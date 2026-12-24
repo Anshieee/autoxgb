@@ -344,7 +344,7 @@ class DriftDetector:
                     "drift_score": record["drift_score"],
                     "n_drifted_features": len(record["drifted_features"]),
                     "drifted_features": (
-                        ", ".join(record["drifted_features"])
+                        ", ".join(map(str, record["drifted_features"]))
                         if record["drifted_features"]
                         else None
                     ),
@@ -407,7 +407,9 @@ class DriftDetector:
             sections.append("### No Feature Drift Detected ✅\n")
 
         if results.get("missing_features"):
-            sections.append(f"### Missing Features\n\n- {', '.join(results['missing_features'])}\n")
+            sections.append(
+                f"### Missing Features\n\n- {', '.join(map(str, results['missing_features']))}\n"
+            )
 
         if empty_features:
             sections.append(

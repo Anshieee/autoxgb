@@ -197,6 +197,7 @@ package and the command stay `autoxgb`.
   source-map-js). Code is reformatted for black 26's stable style.
 
 ### Fixed
+- Drift summaries and reports display non-string column labels, including missing features (#568).
 - Pipeline steps no longer report metrics from an earlier evaluation (#556).
 - Performance reports display missing baseline metrics without trying to format them as numbers (#572).
 - The pipeline `explain` step computes SHAP feature importance on the test rows instead of
