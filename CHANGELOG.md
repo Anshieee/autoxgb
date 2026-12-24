@@ -198,6 +198,7 @@ package and the command stay `autoxgb`.
 
 ### Fixed
 - Pipeline steps no longer report metrics from an earlier evaluation (#556).
+- Model registry metadata now uses the same NumPy scalar conversion as metrics for top-level values (#570).
 - Performance reports display missing baseline metrics without trying to format them as numbers (#572).
 - The pipeline `explain` step computes SHAP feature importance on the test rows instead of
   always failing on a missing `AutoXGBTrainer` method (#554).

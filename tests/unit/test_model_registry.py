@@ -83,3 +83,17 @@ def test_valid_model_name_creates_metadata_on_register(tmp_path):
     registry.register_model(model_file, metrics={"accuracy": 0.92})
 
     assert (tmp_path / "registry" / "churn_model" / "metadata.json").exists()
+
+
+def test_numpy_metadata_survives_registry_reload(tmp_path):
+    model_file = tmp_path / "model.pkl"
+    model_file.write_bytes(b"model")
+    registry = ModelRegistry(tmp_path / "registry", "example")
+    metadata = {"n_rows": np.int64(100), "auc_floor": np.float32(0.7), "label": "baseline"}
+    version = registry.register_model(model_file, metadata=metadata)
+
+    reloaded = ModelRegistry(tmp_path / "registry", "example")
+    saved = reloaded.get_model(version)["metadata"]
+    assert saved["n_rows"] == 100
+    assert saved["auc_floor"] == pytest.approx(0.7)
+    assert saved["label"] == "baseline"

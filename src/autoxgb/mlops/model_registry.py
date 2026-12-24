@@ -133,17 +133,21 @@ class ModelRegistry:
         dest_path = version_dir / model_path.name
         shutil.copy2(model_path, dest_path)
 
+        def numeric_values(values: Dict[str, Any]) -> Dict[str, Any]:
+            """Keep NumPy numbers numeric when the registry is saved as JSON."""
+            return {
+                name: value.item() if isinstance(value, (np.integer, np.floating)) else value
+                for name, value in values.items()
+            }
+
         # Create version record
         version_record = {
             "version": version,
             "model_path": str(dest_path),
             "registered_at": timestamp.isoformat(),
             "stage": stage,
-            "metrics": {
-                name: value.item() if isinstance(value, (np.integer, np.floating)) else value
-                for name, value in (metrics or {}).items()
-            },
-            "metadata": metadata or {},
+            "metrics": numeric_values(metrics or {}),
+            "metadata": numeric_values(metadata or {}),
         }
 
         # Add to metadata
