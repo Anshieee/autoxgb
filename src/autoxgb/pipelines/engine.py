@@ -290,6 +290,7 @@ class PipelineEngine:
             if not handler:
                 raise ValueError(f"Unknown step type: {step.step_type}")
 
+            context.pop("_step_metrics", None)
             output = handler(step, context)
 
             completed_at = datetime.now()

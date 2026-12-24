@@ -197,6 +197,7 @@ package and the command stay `autoxgb`.
   source-map-js). Code is reformatted for black 26's stable style.
 
 ### Fixed
+- Pipeline steps no longer report metrics from an earlier evaluation (#556).
 - `ConversationalAssistant` reads "30 days" and "50 trials" from anywhere in a message, instead of matching numbers against the wrong word (#503).
 - Pipeline step serialisation preserves falsy outputs such as `0` and handles
   DataFrame outputs without evaluating their truth value (#557).
