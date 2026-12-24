@@ -197,6 +197,7 @@ package and the command stay `autoxgb`.
   source-map-js). Code is reformatted for black 26's stable style.
 
 ### Fixed
+- The pipeline `train_model` step reports the tuned hyperparameters as `best_params` (#555).
 - Drift summaries and reports display non-string column labels, including missing features (#568).
 - Pipeline steps no longer report metrics from an earlier evaluation (#556).
 - Performance reports display missing baseline metrics without trying to format them as numbers (#572).

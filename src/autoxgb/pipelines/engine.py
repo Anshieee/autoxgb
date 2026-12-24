@@ -549,7 +549,7 @@ class PipelineEngine:
         return {
             "task": trainer.task,
             "n_trials": n_trials,
-            "best_params": trainer.get_best_params() if hasattr(trainer, "get_best_params") else {},
+            "best_params": dict(trainer.best_params or {}),
         }
 
     def _handle_evaluate(self, step: PipelineStep, context: Dict[str, Any]) -> Any:
